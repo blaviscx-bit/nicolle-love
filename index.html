@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Nicole 🌸</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    overflow:hidden;
+    background:black;
+    font-family:'Poppins',sans-serif;
+}
+
+/* FONDO */
+
+.background{
+    position:fixed;
+    inset:0;
+
+    background:
+    url("close-up-blooming-flower-nature.jpg")
+    center center/cover no-repeat;
+
+    filter:
+    blur(10px)
+    brightness(0.40)
+    saturate(1.3);
+
+    transform:scale(1.1);
+}
+
+.overlay{
+    position:fixed;
+    inset:0;
+
+    background:
+    radial-gradient(circle at center,
+    rgba(255,182,193,0.12),
+    rgba(0,0,0,0.60));
+}
+
+/* CONTENEDOR */
+
+.container{
+
+    position:relative;
+
+    width:100vw;
+    height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* NOMBRE */
+
+.name-side{
+
+    position:absolute;
+
+    right:70px;
+    top:50%;
+
+    transform:translateY(-50%);
+
+    font-family:'Great Vibes', cursive;
+
+    font-size:115px;
+
+    color:#ffd6e7;
+
+    text-shadow:
+    0 0 10px white,
+    0 0 25px #ff8db3,
+    0 0 50px #ff5c93,
+    0 0 90px rgba(255,105,180,0.9);
+
+    z-index:300;
+
+    animation:floatName 5s ease-in-out infinite;
+}
+
+.name-side::before{
+    content:"💖";
+    position:absolute;
+    top:-40px;
+    left:20px;
+    font-size:35px;
+    animation:pulseHeart 2s infinite;
+}
+
+.name-side::after{
+    content:"🌸";
+    position:absolute;
+    bottom:-20px;
+    right:0px;
+    font-size:30px;
+    animation:rotateFlower 6s linear infinite;
+}
+
+@keyframes rotateFlower{
+    from{
+        transform:rotate(0deg);
+    }
+
+    to{
+        transform:rotate(360deg);
+    }
+}
+
+@keyframes pulseHeart{
+
+    0%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.3);
+    }
+
+    100%{
+        transform:scale(1);
+    }
+}
+
+@keyframes floatName{
+
+    0%{
+        transform:translateY(-50%) translateX(0px);
+    }
+
+    50%{
+        transform:translateY(-53%) translateX(-10px);
+    }
+
+    100%{
+        transform:translateY(-50%) translateX(0px);
+    }
+}
+
+/* FLOR */
+
+.flower{
+
+    position:relative;
+
+    width:850px;
+    height:850px;
+}
+
+/* CENTRO */
+
+.center{
+
+    position:absolute;
+
+    width:240px;
+    height:240px;
+
+    border-radius:50%;
+
+    top:50%;
+    left:50%;
+
+    transform:translate(-50%,-50%);
+
+    z-index:50;
+
+    background:
+    radial-gradient(circle,
+    #ffd6e7,
+    #ff7da8,
+    #ff4f88);
+
+    box-shadow:
+    0 0 40px rgba(255,192,203,0.9),
+    0 0 80px rgba(255,105,180,0.8);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+
+    animation:pulse 4s infinite ease-in-out;
+}
+
+.center::before{
+
+    content:"✨";
+
+    position:absolute;
+
+    top:20px;
+    left:35px;
+
+    font-size:25px;
+
+    animation:twinkleStar 2s infinite alternate;
+}
+
+.center::after{
+
+    content:"💕";
+
+    position:absolute;
+
+    bottom:25px;
+    right:35px;
+
+    font-size:24px;
+
+    animation:pulseHeart 2s infinite;
+}
+
+@keyframes twinkleStar{
+
+    from{
+        opacity:0.5;
+        transform:scale(1);
+    }
+
+    to{
+        opacity:1;
+        transform:scale(1.5);
+    }
+}
+
+.center h2{
+
+    font-family:'Great Vibes',cursive;
+
+    color:white;
+
+    font-size:70px;
+
+    text-shadow:
+    0 0 5px black,
+    0 0 15px black,
+    0 0 25px #ff005d,
+    0 0 40px #ff8db3;
+
+    font-weight:bold;
+}
+
+.center span{
+
+    color:white;
+
+    letter-spacing:4px;
+
+    font-size:15px;
+
+    font-weight:bold;
+
+    text-shadow:
+    0 0 10px black,
+    0 0 20px black;
+}
+
+@keyframes pulse{
+
+    0%{
+        transform:translate(-50%,-50%) scale(1);
+    }
+
+    50%{
+        transform:translate(-50%,-50%) scale(1.07);
+    }
+
+    100%{
+        transform:translate(-50%,-50%) scale(1);
+    }
+}
+
+/* PETALOS */
+
+.petal{
+
+    position:absolute;
+
+    width:300px;
+    height:360px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    transition:0.6s ease;
+
+    cursor:pointer;
+}
+
+.petal-shape{
+
+    position:absolute;
+    inset:0;
+
+    background:
+    radial-gradient(circle at top,
+    rgba(255,255,255,0.98),
+    rgba(255,182,193,0.96) 45%,
+    rgba(255,105,180,0.98) 100%);
+
+    border-radius:
+    50% 50% 45% 45%
+    / 70% 70% 35% 35%;
+
+    box-shadow:
+    inset 0 0 30px rgba(255,255,255,0.45),
+    0 10px 35px rgba(255,105,180,0.45),
+    0 0 40px rgba(255,192,203,0.5);
+
+    overflow:hidden;
+}
+
+.petal-shape::before{
+
+    content:"";
+
+    position:absolute;
+    inset:0;
+
+    background:
+    repeating-linear-gradient(
+    to bottom,
+    rgba(255,255,255,0.13),
+    rgba(255,255,255,0.13) 2px,
+    transparent 2px,
+    transparent 8px
+    );
+
+    opacity:0.5;
+}
+
+.petal-shape::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:140px;
+    height:140px;
+
+    background:
+    radial-gradient(circle,
+    rgba(255,255,255,0.9),
+    transparent 70%);
+
+    top:20px;
+    left:30px;
+
+    filter:blur(8px);
+}
+
+.petal:hover{
+
+    transform:scale(1.08);
+    z-index:100;
+}
+
+.petal:hover .petal-shape{
+
+    box-shadow:
+    0 0 50px rgba(255,182,193,1),
+    0 0 100px rgba(255,105,180,0.7);
+
+    filter:brightness(1.08);
+}
+
+/* TEXTO */
+
+.petal-content{
+
+    position:relative;
+
+    padding:35px;
+
+    text-align:center;
+
+    color:white;
+
+    line-height:1.8;
+
+    font-size:18px;
+
+    font-weight:700;
+
+    z-index:10;
+
+    opacity:0;
+
+    transition:0.5s ease;
+
+    text-shadow:
+    0 0 4px black,
+    0 0 8px black,
+    0 0 12px black,
+    0 0 20px rgba(0,0,0,0.9);
+
+    width:85%;
+}
+
+.petal:hover .petal-content{
+
+    opacity:1;
+}
+
+/* POSICIONES */
+
+.p1{
+    top:-20px;
+    left:275px;
+}
+
+.p2{
+    top:200px;
+    right:20px;
+}
+
+.p3{
+    bottom:-10px;
+    right:140px;
+}
+
+.p4{
+    bottom:-10px;
+    left:140px;
+}
+
+.p5{
+    top:200px;
+    left:20px;
+}
+
+/* FIRMA */
+
+.signature{
+
+    position:absolute;
+
+    bottom:35px;
+    right:45px;
+
+    font-family:'Great Vibes', cursive;
+
+    color:#ffd6e7;
+
+    font-size:48px;
+
+    z-index:120;
+
+    text-shadow:
+    0 0 10px white,
+    0 0 20px #ff8db3,
+    0 0 40px #ff5c93;
+}
+
+.signature::before{
+
+    content:"💕";
+
+    position:absolute;
+
+    left:-45px;
+    top:8px;
+
+    font-size:28px;
+
+    animation:pulseHeart 2s infinite;
+}
+
+.signature::after{
+
+    content:"✨";
+
+    position:absolute;
+
+    right:-35px;
+    top:10px;
+
+    font-size:24px;
+
+    animation:twinkleStar 2s infinite alternate;
+}
+
+/* ESTRELLAS */
+
+.star{
+
+    position:absolute;
+
+    width:3px;
+    height:3px;
+
+    background:white;
+
+    border-radius:50%;
+
+    animation:twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle{
+
+    from{
+        opacity:0.2;
+        transform:scale(1);
+    }
+
+    to{
+        opacity:1;
+        transform:scale(2);
+    }
+}
+
+/* CORAZONES */
+
+.heart{
+
+    position:absolute;
+
+    animation:float 8s linear infinite;
+
+    pointer-events:none;
+
+    opacity:0.8;
+}
+
+@keyframes float{
+
+    0%{
+        transform:translateY(100vh) scale(0.5);
+        opacity:0;
+    }
+
+    10%{
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(-120vh) scale(1.2);
+        opacity:0;
+    }
+}
+
+/* MENSAJE */
+
+.bottom{
+
+    position:absolute;
+
+    bottom:20px;
+
+    width:100%;
+
+    text-align:center;
+
+    color:#ffe3ec;
+
+    letter-spacing:2px;
+
+    font-size:18px;
+
+    z-index:100;
+
+    text-shadow:
+    0 0 10px rgba(255,255,255,0.7);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px){
+
+    .flower{
+        transform:scale(0.65);
+    }
+
+    .name-side{
+        display:none;
+    }
+
+    .signature{
+        right:20px;
+        font-size:35px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+<div class="overlay"></div>
+
+<div class="container">
+
+    <div class="flower">
+
+        <div class="petal p1">
+            <div class="petal-shape"></div>
+            <div class="petal-content">
+                Desde que te conocí, supe que eres una persona muy especial para mí, fue difícil nuestro camino pero estamos juntos.
+            </div>
+        </div>
+
+        <div class="petal p2">
+            <div class="petal-shape"></div>
+            <div class="petal-content">
+                Cuando nos dimos cuenta que estábamos enamorados, muchas veces dudamos de que si funcionaría, pero seguimos aquí.
+            </div>
+        </div>
+
+        <div class="petal p3">
+            <div class="petal-shape"></div>
+            <div class="petal-content">
+                Quiero estar contigo toda mi vida, quiero tenerte en mis brazos y poder besarte cada mañana, eres la mujer de mi vida.
+            </div>
+        </div>
+
+        <div class="petal p4">
+            <div class="petal-shape"></div>
+            <div class="petal-content">
+                Prometo cuidarte, amarte, respetarte, apoyarte y jamás dejarte, es una promesa que haré en un altar para nunca más dejarnos ir.
+            </div>
+        </div>
+
+        <div class="petal p5">
+            <div class="petal-shape"></div>
+            <div class="petal-content">
+                Seamos una familia, construyamos nuestra historia, porque creo que lo más fuerte de nuestro amor es la resiliencia que tenemos. Te amo demasiado.
+            </div>
+        </div>
+
+        <div class="center">
+
+            <h2>Te Amo</h2>
+
+            <span>PARA SIEMPRE</span>
+
+        </div>
+
+    </div>
+
+    <div class="name-side">
+        Nicole
+    </div>
+
+</div>
+
+<div class="signature">
+    de parte de Kaeliz
+</div>
+
+<div class="bottom">
+    🌸 Pasa el mouse sobre cada pétalo 🌸
+</div>
+
+<script>
+
+/* ESTRELLAS */
+
+for(let i=0;i<150;i++){
+
+    const star=document.createElement("div");
+
+    star.classList.add("star");
+
+    star.style.left=Math.random()*100+"vw";
+
+    star.style.top=Math.random()*100+"vh";
+
+    star.style.animationDuration=
+    (Math.random()*3+2)+"s";
+
+    document.body.appendChild(star);
+}
+
+/* CORAZONES */
+
+const hearts=["❤","💕","💖","🌸","✨"];
+
+for(let i=0;i<45;i++){
+
+    const heart=document.createElement("div");
+
+    heart.classList.add("heart");
+
+    heart.innerHTML=
+    hearts[Math.floor(Math.random()*hearts.length)];
+
+    heart.style.left=Math.random()*100+"vw";
+
+    heart.style.fontSize=
+    (Math.random()*22+15)+"px";
+
+    heart.style.animationDuration=
+    (Math.random()*7+5)+"s";
+
+    heart.style.animationDelay=
+    (Math.random()*5)+"s";
+
+    document.body.appendChild(heart);
+}
+
+</script>
+
+</body>
+</html>
